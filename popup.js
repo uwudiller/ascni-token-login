@@ -1,177 +1,121 @@
-var _0 = ["getElementById", "sutats", "split", "", "reverse", "join", "textContent", "style", "color", "0808ff#", "f98df9#", "tabs", "query", "test", "_2", "removeItem", "nekoTresu", "resu", "nekot", "reload", "deraelc", "setItem", "parse", "ko", "_3", "url", ".tsrif bat siht ni /ppa/moc.cipartlu.www//:sptth nepO", "scripting", "executeScript", "id", "NIAM", ".dedaoler egaP .tuo deggoL", ".tnuocca taht sa dedaoler egaP .tes nekoT", " :rorrE", "message", "storage", "local", "get", "snekot", "filter", "slice", "set", "devas", "_5", "innerHTML", "length", "_6", "createElement", "lebal", "snekot devaS", "appendChild", "forEach", "_7", "vid", "className", "meti", "nottub", "_8", "esu", "esU", "onclick", "value", "naps", "kot", "...", "_10", "led", "x", "splice", "nigol", "addEventListener", "kcilc", "trim", ".tsrif nekoTresu a etsaP", "nosJresu", "tuogol"];
-var _ = function (s, h) {
-  return s + h;
-}(834262 ^ 834258, 811066 ^ 811065);
-const $ = id => document[_0[0]](id);
-_ = (243637 ^ 243637) + (733649 ^ 733655);
-function status(msg, isError = ![]) {
-  $(_0[1][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[6]] = msg;
-  $(_0[1][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[7]][_0[8]] = isError ? _0[9][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]) : _0[10][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
+/* UltraPic Token Login - popup logic (MV3 service-worker-free, all via chrome.scripting) */
+const $ = (id) => document.getElementById(id);
+
+function status(msg, isError = false) {
+  $("status").textContent = msg;
+  $("status").style.color = isError ? "#ff8080" : "#9fd89f";
 }
+
 async function activeTab() {
-  const [tab] = await chrome[_0[11]][_0[12]]({
-    active: !![],
-    currentWindow: !![]
-  });
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return tab;
 }
+
 function isUltrapic(url) {
-  return !!url && /https?:\/\/([a-z0-9-]+\.)*ultrapic\.com/i[_0[13]](url);
+  return !!url && /https?:\/\/([a-z0-9-]+\.)*ultrapic\.com/i.test(url);
 }
-var _2 = _0[14];
+
 const APPLY_IN_PAGE = function (token, userJson, clear) {
   if (clear) {
-    localStorage[_0[15]](_0[16][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    localStorage[_0[15]](_0[17][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    localStorage[_0[15]](_0[18][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    location[_0[19]]();
-    return _0[20][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
+    localStorage.removeItem("userToken");
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    location.reload();
+    return "cleared";
   }
-  localStorage[_0[21]](_0[16][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]), token);
+  localStorage.setItem("userToken", token);
   if (userJson) {
     try {
-      JSON[_0[22]](userJson);
-      localStorage[_0[21]](_0[17][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]), userJson);
-    } catch (e) {}
+      JSON.parse(userJson);
+      localStorage.setItem("user", userJson);
+    } catch (e) {
+      /* ignore malformed user json, token alone usually works */
+    }
   }
-  localStorage[_0[15]](_0[18][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-  location[_0[19]]();
-  return _0[23][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
+  localStorage.removeItem("token");
+  location.reload();
+  return "ok";
 };
-_2 = function () {
-  return 585772 ^ 585770;
-}();
-async function apply(token, userJson, clear = ![]) {
-  var _3 = _0[24];
-  const _1 = await activeTab();
-  _3 = (113598 ^ 113598) + (306322 ^ 306324);
-  if (!isUltrapic(_1 && _1[_0[25]])) {
-    status(_0[26][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]), !![]);
+
+async function apply(token, userJson, clear = false) {
+  const tab = await activeTab();
+  if (!isUltrapic(tab && tab.url)) {
+    status("Open https://www.ultrapic.com/app/ in this tab first.", true);
     return;
   }
   try {
-    const [res] = await chrome[_0[27]][_0[28]]({
-      target: {
-        tabId: _1[_0[29]]
-      },
-      world: _0[30][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]),
+    const [res] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      world: "MAIN",
       func: APPLY_IN_PAGE,
-      args: [token || _0[3], userJson || null, clear]
+      args: [token || "", userJson || null, clear],
     });
     if (clear) {
-      status(_0[31][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
+      status("Logged out. Page reloaded.");
     } else {
-      status(_0[32][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
+      status("Token set. Page reloaded as that account.");
       await remember(token);
     }
   } catch (e) {
-    status(_0[33][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]) + e[_0[34]], !![]);
+    status("Error: " + e.message, true);
   }
 }
+
 async function remember(token) {
   if (!token) return;
-  const {
-    tokens = []
-  } = await chrome[_0[35]][_0[36]][_0[37]](_0[38][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-  var _4 = function (s, h) {
-    return s ^ h;
-  }(560360, 560366);
-  const _a = [token, ...tokens[_0[39]](t => t !== token)][_0[40]](584704 ^ 584704, 268920 ^ 268908);
-  _4 = (488974 ^ 488975) + (770238 ^ 770235);
-  await chrome[_0[35]][_0[36]][_0[41]]({
-    tokens: _a
-  });
+  const { tokens = [] } = await chrome.storage.local.get("tokens");
+  const next = [token, ...tokens.filter((t) => t !== token)].slice(0, 20);
+  await chrome.storage.local.set({ tokens: next });
   renderSaved();
 }
+
 async function renderSaved() {
-  const {
-    tokens = []
-  } = await chrome[_0[35]][_0[36]][_0[37]](_0[38][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-  var _5 = function (s, h) {
-    return s ^ h;
-  }(889957, 889956);
-  const _b = $(_0[42][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-  _5 = function () {
-    return _0[43];
-  }();
-  _b[_0[44]] = function () {
-    return _0[3];
-  }();
-  if (!tokens[_0[45]]) return;
-  var _6 = _0[46];
-  const _c = document[_0[47]](_0[48][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-  _6 = function () {
-    return _0[46];
-  }();
-  _c[_0[6]] = _0[49][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-  _b[_0[50]](_c);
-  tokens[_0[51]]((tok, i) => {
-    var _7 = _0[52];
-    const _d = document[_0[47]](_0[53][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    _7 = function () {
-      return 786306 ^ 786308;
-    }();
-    _d[_0[54]] = _0[55][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-    var _8 = function (s, h) {
-      return s ^ h;
-    }(354530, 354538);
-    const _e = document[_0[47]](_0[56][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    _8 = function () {
-      return _0[57];
-    }();
-    _e[_0[54]] = _0[58][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-    _e[_0[6]] = _0[59][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-    _e[_0[60]] = () => {
-      $(_0[18][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[61]] = tok;
-      apply(tok, null, ![]);
+  const { tokens = [] } = await chrome.storage.local.get("tokens");
+  const box = $("saved");
+  box.innerHTML = "";
+  if (!tokens.length) return;
+  const head = document.createElement("label");
+  head.textContent = "Saved tokens";
+  box.appendChild(head);
+  tokens.forEach((tok, i) => {
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const use = document.createElement("button");
+    use.className = "use";
+    use.textContent = "Use";
+    use.onclick = () => {
+      $("token").value = tok;
+      apply(tok, null, false);
     };
-    var _9 = function (s, h) {
-      return s + h;
-    }(932995 ^ 932998, 365775 ^ 365767);
-    const _f = document[_0[47]](_0[62][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    _9 = function () {
-      return 702437 ^ 702434;
-    }();
-    _f[_0[54]] = _0[63][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-    _f[_0[6]] = tok[_0[40]](717892 ^ 717892, 571133 ^ 571119) + _0[64][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-    var _10 = _0[65];
-    const _g = document[_0[47]](_0[56][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-    _10 = function () {
-      return _0[65];
-    }();
-    _g[_0[54]] = _0[66][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]);
-    _g[_0[6]] = function () {
-      return _0[67];
-    }();
-    _g[_0[60]] = async () => {
-      const {
-        tokens = []
-      } = await chrome[_0[35]][_0[36]][_0[37]](_0[38][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]));
-      tokens[_0[68]](i, 602344 ^ 602345);
-      await chrome[_0[35]][_0[36]][_0[41]]({
-        tokens
-      });
+
+    const label = document.createElement("span");
+    label.className = "tok";
+    label.textContent = tok.slice(0, 18) + "...";
+
+    const del = document.createElement("button");
+    del.className = "del";
+    del.textContent = "x";
+    del.onclick = async () => {
+      const { tokens = [] } = await chrome.storage.local.get("tokens");
+      tokens.splice(i, 1);
+      await chrome.storage.local.set({ tokens });
       renderSaved();
     };
-    _d[_0[50]](_e);
-    _d[_0[50]](_f);
-    _d[_0[50]](_g);
-    _b[_0[50]](_d);
+
+    row.appendChild(use);
+    row.appendChild(label);
+    row.appendChild(del);
+    box.appendChild(row);
   });
 }
-$(_0[69][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[70]](_0[71][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]), () => {
-  var _11 = function (s, h) {
-    return s + h;
-  }(802026 ^ 802018, 531371 ^ 531373);
-  const _h = $(_0[18][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[61]][_0[72]]();
-  _11 = function () {
-    return 529031 ^ 529038;
-  }();
-  if (!_h) {
-    status(_0[73][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]), !![]);
-    return;
-  }
-  apply(_h, $(_0[74][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[61]][_0[72]]() || null, ![]);
+
+$("login").addEventListener("click", () => {
+  const token = $("token").value.trim();
+  if (!token) { status("Paste a userToken first.", true); return; }
+  apply(token, $("userJson").value.trim() || null, false);
 });
-$(_0[75][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]))[_0[70]](_0[71][_0[2]](_0[3])[_0[4]]()[_0[5]](_0[3]), () => apply(null, null, !![]));
+
+$("logout").addEventListener("click", () => apply(null, null, true));
+
 renderSaved();
