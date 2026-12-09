@@ -1,19 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "\x61\u{00073}c\u{0006E}\u{00069}\x20\u0074\u{0006F}\x6B\u0065n \u{0006C}\u{0006F}\u0067\x69\u006E",
-  "version": "1.\x31",
-  "description": "\u{0004C}\x6f\u0067\u0020\x69n\u0020t\x6F\u0020\u{00075}l\x74\u0072\u{00061}pi\u0063\u002e\x63\x6f\u006D\x20w\u{00069}t\x68\u{00020}\u{00061}\x20s\u0061\u0076ed \x54o\x6be\u{0006E}\x2E",
-  "permissions": [
-    "\u{00073}c\u{00072}\x69\u0070\u{00074}i\x6Eg",
-    "\u0073\x74\u006f\u{00072}\x61\u{00067}\x65",
-    "\x74\u0061b\u0073",
-    "\u0061ct\x69\u0076e\u0054a\u0062"
-  ],
-  "host_permissions": [
-    "\u{00068}t\u{00074}p\u0073\u003a/\x2F*.\u{00075}\x6c\x74r\x61\u0070\x69c\u002e\u{00063}\u{0006F}m\u002f\u{0002a}"
-  ],
+  "name": "ascni token login",
+  "version": "1.1",
+  "description": "Log in to ultrapic.com with a saved Token.",
+  "permissions": ["scripting", "storage", "tabs", "activeTab"],
+  "host_permissions": ["https://*.ultrapic.com/*"],
   "action": {
-    "default_popup": "\x70\u006F\u{00070}u\u{00070}.h\u0074m\u006C",
-    "default_title": "\x75r\u006Doth\u0065rs\x74\u0069\u{0006e}\x6Bsof\u{00063}\u{0006f}oc\u0068\x69e"
+    "default_popup": "popup.html",
+    "default_title": "urmotherstinksofcoochie"
   }
 }
