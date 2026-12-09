@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: system-ui, sans-serif; width: 340px; margin: 0; padding: 12px; background: #111; color: #eee; }
+    h1 { font-size: 14px; margin: 0 0 8px; color: #fff; }
+    textarea, input[type="text"] { width: 100%; box-sizing: border-box; background: #1e1e1e; color: #eee;
+      border: 1px solid #333; border-radius: 6px; padding: 6px; font-size: 12px; }
+    textarea { height: 52px; resize: vertical; font-family: monospace; }
+    textarea#userJson { height: 38px; }
+    button { cursor: pointer; border: 0; border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 600; }
+    .row { display: flex; gap: 6px; margin-top: 8px; }
+    .login { flex: 1; background: #000; color: #fff; border: 1px solid #333; }
+    .logout { background: #7a1f1f; color: #fff; }
+    .use { background: #1f3a7a; color: #fff; margin-right: 4px; }
+    .del { background: #333; color: #ddd; }
+    #status { margin-top: 8px; font-size: 11px; min-height: 14px; color: #9fd89f; white-space: pre-wrap; }
+    .hint { font-size: 10px; color: #888; margin-top: 8px; line-height: 1.4; }
+    .tok { font-family: monospace; font-size: 10px; color: #bbb; overflow: hidden; text-overflow: ellipsis;
+           white-space: nowrap; max-width: 190px; display: inline-block; vertical-align: middle; }
+    .item { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+    label { font-size: 11px; color: #aaa; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>niggersoft.cc token login</h1>
+
+  <label for="token">Token</label>
+  <textarea id="token" placeholder="paste a usertoken here"></textarea>
+
+  <label for="userJson">user JSON (optional, from accounts/&lt;email&gt;.json)</label>
+  <textarea id="userJson" placeholder='{"id": ... }'></textarea>
+
+  <div class="row">
+    <button id="login" class="login">Login with token</button>
+    <button id="logout" class="logout">Logout</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div id="saved"></div>
+
+  <div class="hint">
+   <p>brought to you by niggersoft.cc</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
